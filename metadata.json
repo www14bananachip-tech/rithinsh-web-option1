@@ -1,0 +1,14 @@
+{
+  "name": "Rithinish Jewels Pvt. Ltd.",
+  "description": "The complete engineered sales funnel and e-commerce website for Rithinish Jewels Pvt. Ltd., Coimbatore. Featuring live gold rates, interactive pricing, and BIS hallmarked jewellery.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "E-commerce",
+    "Real-time Data",
+    "Admin Dashboard",
+    "AI Chatbot"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Gold jewellery item available in the shop.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Display name of the product." },
+        "slug": { "type": "string", "description": "URL-friendly identifier." },
+        "category": { "type": "string", "description": "e.g., Rings, Necklaces." },
+        "karat": { "type": "string", "enum": ["18K", "22K", "24K"] },
+        "purity": { "type": "string", "enum": ["916", "750"] },
+        "weight": { "type": "number", "description": "Weight in grams." },
+        "makingCharge": { "type": "number", "description": "₹ per gram making charge." },
+        "wastage": { "type": "number", "description": "Percentage wastage." },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "description": { "type": "string" },
+        "isFeatured": { "type": "boolean" },
+        "isTrending": { "type": "boolean" },
+        "stockStatus": { "type": "string", "enum": ["In Stock", "Made to Order", "Out of Stock"] },
+        "sku": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "category", "karat", "weight", "images"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Captured customer contact from marketing popup.",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string", "description": "10-digit mobile number." },
+        "name": { "type": "string" },
+        "source": { "type": "string", "description": "Page URL where lead was captured." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["phone", "createdAt"]
+    },
+    "GoldRate": {
+      "title": "Gold Rate",
+      "description": "Real-time board rates for different gold karats.",
+      "type": "object",
+      "properties": {
+        "gold18k": { "type": "number" },
+        "gold22k": { "type": "number" },
+        "gold24k": { "type": "number" },
+        "purity916": { "type": "number" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gold18k", "gold22k", "gold24k", "lastUpdated"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Jewellery purchase transaction.",
+      "type": "object",
+      "properties": {
+        "customerUid": { "type": "string" },
+        "items": { "type": "array", "items": { "type": "object" } },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["Paid", "Pending", "Advance70"] },
+        "shippingAddress": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerUid", "items", "total", "status", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Store visit or video consultation booking.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "type": { "type": "string", "enum": ["in-store", "video"] },
+        "dateTime": { "type": "string", "format": "date-time" },
+        "purpose": { "type": "string" },
+        "status": { "type": "string", "enum": ["Requested", "Confirmed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "type", "dateTime", "status"]
+    },
+    "CustomOrder": {
+      "title": "Custom Order",
+      "description": "Bespoke design request.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "type": { "type": "string" },
+        "description": { "type": "string" },
+        "referenceImage": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "Quoted", "Accepted", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "phone", "description", "status"]
+    }
+  },
+  "firestore": {
+    "products": { "schema": "Product", "description": "Collection of jewellery items." },
+    "leads": { "schema": "Lead", "description": "Collection of market leads." },
+    "rates": { "schema": "GoldRate", "description": "Single document for live rates." },
+    "orders": { "schema": "Order", "description": "Collection of e-commerce orders." },
+    "appointments": { "schema": "Appointment", "description": "Store visit bookings." },
+    "customOrders": { "schema": "CustomOrder", "description": "Design requests." }
+  }
+}

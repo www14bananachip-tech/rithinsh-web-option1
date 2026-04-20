@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #1A0A0F;
+  --color-maroon-800: #2D1018;
+  --color-surface: #2D1018;
+  --color-gold: #C9A84C;
+  --color-gold-bright: #F0C040;
+  --color-cream: #FAF0E6;
+  --color-cream-muted: #C8B89A;
+  --color-dark-accent: #331a1a;
+  --color-border-dark: #441a25;
+  
+  --font-serif: "Cormorant Garamond", "Georgia", serif;
+  --font-sans: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: "Great Vibes", cursive;
+}
+
+@layer base {
+  body {
+    @apply bg-maroon text-cream font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold text-maroon px-10 py-4 font-bold uppercase text-[10px] tracking-[0.2em] transition-all duration-500 hover:bg-gold-bright;
+  }
+  
+  .btn-outline-gold {
+    @apply border-2 border-gold text-gold px-10 py-4 font-bold uppercase text-[10px] tracking-[0.2em] transition-all duration-500 hover:bg-gold hover:text-maroon;
+  }
+
+  .gold-text { @apply text-gold; }
+  .gold-border { @apply border-gold; }
+  .gold-bg { @apply bg-gold; }
+}
+
+/* Custom Gold Shimmer Effect */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shimmer-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 168, 76, 0.2),
+    transparent
+  );
+  transform: translateX(-100%);
+}
+
+.shimmer-sweep:hover::after {
+  animation: shimmer 1s ease-in-out;
+}

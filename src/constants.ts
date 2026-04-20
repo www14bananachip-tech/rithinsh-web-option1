@@ -1,0 +1,72 @@
+import { Product } from './types';
+
+export const FEATURED_PRODUCTS: Product[] = [
+  {
+    id: '1',
+    name: 'Navarathna Temple Choker Necklace',
+    slug: 'navarathna-temple-choker',
+    category: 'Necklaces',
+    karat: '22K',
+    purity: '916',
+    weight: 42.5,
+    makingCharge: 650,
+    wastage: 14,
+    images: ['https://picsum.photos/seed/necklace-1/1000/1250'],
+    description: 'A classic South Indian temple design featuring Navarathna stones set in pure 22K gold.',
+    isFeatured: true,
+    isTrending: true,
+    stockStatus: 'In Stock',
+    sku: 'RJ-NK-001'
+  },
+  {
+    id: '2',
+    name: 'Maharaja Royal Gold Bangle',
+    slug: 'maharaja-royal-bangle',
+    category: 'Bracelets',
+    karat: '22K',
+    purity: '916',
+    weight: 24.2,
+    makingCharge: 550,
+    wastage: 12,
+    images: ['https://picsum.photos/seed/bangle-1/1000/1250'],
+    description: 'Intricately carved royal bangle inspired by the heritage of Coimbatore craftsmanship.',
+    isFeatured: true,
+    isTrending: false,
+    stockStatus: 'In Stock',
+    sku: 'RJ-BG-001'
+  },
+  {
+    id: '3',
+    name: 'Antique Peacock Gold Jhumkas',
+    slug: 'antique-peacock-jhumkas',
+    category: 'Earrings',
+    karat: '22K',
+    purity: '916',
+    weight: 18.5,
+    makingCharge: 750,
+    wastage: 15,
+    images: ['https://picsum.photos/seed/jhumka-1/1000/1250'],
+    description: 'Stunning peacock motif antique jhumkas with ruby and emerald accents.',
+    isFeatured: true,
+    isTrending: true,
+    stockStatus: 'Made to Order',
+    sku: 'RJ-ER-001'
+  },
+  {
+    id: '4',
+    name: 'Diamond Cut Gold Wedding Band',
+    slug: 'diamond-cut-wedding-band',
+    category: 'Rings',
+    karat: '18K',
+    purity: '750',
+    weight: 6.8,
+    makingCharge: 450,
+    wastage: 10,
+    images: ['https://picsum.photos/seed/ring-1/1000/1250'],
+    description: 'Modern diamond cut pattern for maximum shine. Perfect for daily wear and festive occasions.',
+    isFeatured: true,
+    isTrending: false,
+    stockStatus: 'In Stock',
+    sku: 'RJ-RG-001'
+  }
+];
